@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Karthick Raja G S &amp; Arthi S — Wedding Invitation</title>
+  
+  <!-- Open Graph tags for rich WhatsApp sharing previews -->
+  <meta property="og:title" content="Karthick Raja G S &amp; Arthi S — Wedding Invitation" />
+  <meta property="og:description" content="Reception: Thu, 11 Feb 2027 (6:30 PM onwards) | Marriage: Fri, 12 Feb 2027 (6:00 AM – 7:30 AM) at Lakshmi Mahal A/c, Chennai. Tap to open!" />
+  <meta property="og:type" content="website" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Elegant Serif, Script & Clean Sans-Serif + Tamil support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tone.js for gentle synthesized ambient wedding chime -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FDFBF7',
+            ivoryDark: '#F4EFE4',
+            maroon: '#5B1622',
+            maroonDeep: '#3E0E17',
+            maroonLight: '#7A2333',
+            gold: '#C5A059',
+            goldLight: '#E5CA8E',
+            goldDark: '#9A7835',
+          },
+          fontFamily: {
+            script: ['"Great Vibes"', 'cursive'],
+            serif: ['"Playfair Display"', '"Cormorant Garamond"', 'serif'],
+            cormorant: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans Tamil"', 'sans-serif'],
+            tamil: ['"Noto Sans Tamil"', '"Plus Jakarta Sans"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --ivory: #FDFBF7;
+      --maroon: #5B1622;
+      --gold: #C5A059;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--ivory);
+      color: #2D181C;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Tamil', sans-serif;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Subtle royal paper grain */
+    .paper-texture {
+      background-image:
+        radial-gradient(rgba(197, 160, 89, 0.08) 1px, transparent 0),
+        radial-gradient(rgba(91, 22, 34, 0.03) 1px, transparent 0);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+
+    /* Envelope Splash Screen Styles */
+    #envelope-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #6E1C2A 0%, #3E0E17 100%);
+      transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.9s ease;
+    }
+
+    #envelope-overlay.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: min(90vw, 380px);
+      height: 260px;
+      perspective: 1200px;
+    }
+
+    .envelope-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, #5B1622 0%, #461019 100%);
+      border: 2px solid rgba(197, 160, 89, 0.7);
+      border-radius: 16px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55), inset 0 0 0 6px rgba(197, 160, 89, 0.14);
+      overflow: hidden;
+    }
+
+    /* Inner foil frame */
+    .envelope-body::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px dashed rgba(229, 202, 142, 0.45);
+      border-radius: 10px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 55%;
+      background: linear-gradient(180deg, #6E1D2B 0%, #4F131E 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 4;
+      border-top: 2px solid rgba(229, 202, 142, 0.6);
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35));
+    }
+
+    .envelope-wrapper.open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .envelope-card-peek {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      bottom: 12px;
+      height: 82%;
+      background: #FDFBF7;
+      border-radius: 10px;
+      border: 1px solid #C5A059;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .envelope-wrapper.open .envelope-card-peek {
+      transform: translateY(-78px);
+    }
+
+    /* Wax Seal Button */
+    .wax-seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #E5CA8E 0%, #C5A059 45%, #8A6A2B 100%);
+      border: 3px solid #F7E8C4;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 2px 6px rgba(255, 255, 255, 0.5), inset 0 -4px 10px rgba(74, 52, 14, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 10;
+      transition: transform 0.35s ease, opacity 0.4s ease;
+      animation: pulse-gold 2.4s infinite;
+    }
+
+    .wax-seal:hover {
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+
+    .envelope-wrapper.open .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.6);
+      pointer-events: none;
+    }
+
+    @keyframes pulse-gold {
+      0%, 100% { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 0 0 rgba(229, 202, 142, 0.55); }
+      50% { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 0 14px rgba(229, 202, 142, 0); }
+    }
+
+    /* Floating Sparkles Background */
+    .sparkle {
+      position: fixed;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(229, 202, 142, 0.9) 0%, rgba(197, 160, 89, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(105vh) scale(0.5); opacity: 0; }
+      15% { opacity: 0.7; }
+      85% { opacity: 0.6; }
+      100% { transform: translateY(-10vh) scale(1.1); opacity: 0; }
+    }
+
+    /* Scratch Card Styling */
+    #scratch-canvas {
+      touch-action: none;
+      cursor: grab;
+      transition: opacity 0.6s ease;
+    }
+
+    #scratch-canvas:active {
+      cursor: grabbing;
+    }
+
+    /* Confetti canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Smooth gold gradient text */
+    .text-gold-foil {
+      background: linear-gradient(135deg, #9A7835 0%, #C5A059 45%, #E5CA8E 70%, #9A7835 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .gold-border-card {
+      border: 1px solid rgba(197, 160, 89, 0.5);
+      box-shadow: 0 10px 30px -10px rgba(91, 22, 34, 0.08), inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+    }
+
+    /* Progress bar animation */
+    .poll-bar-fill {
+      transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Subtle reveal animation for main content */
+    .fade-in-up {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-in-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="paper-texture min-h-screen relative">
+
+  <!-- Confetti Canvas (for Scratch-to-Reveal celebration) -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Floating Gold Sparkles Container -->
+  <div id="sparkles-container" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       1. INTERACTIVE TAP-TO-OPEN ENVELOPE SPLASH SCREEN
+       ========================================================= -->
+  <div id="envelope-overlay" role="dialog" aria-label="Wedding Invitation Envelope">
+    <div class="flex flex-col items-center px-4 text-center">
+      <p class="text-goldLight/90 uppercase tracking-[0.28em] text-xs font-medium mb-6 font-sans">
+        You Are Cordially Invited
+      </p>
+
+      <div class="envelope-wrapper" id="envelope-wrapper">
+        <div class="envelope-body">
+          <!-- Peeking card inside -->
+          <div class="envelope-card-peek px-4 text-center">
+            <span class="text-[11px] uppercase tracking-[0.25em] text-goldDark mb-1">Save The Date</span>
+            <p class="font-script text-3xl text-maroon leading-none">Karthick &amp; Arthi</p>
+            <p class="font-cormorant text-sm text-maroon/70 mt-1 italic">Together with their families</p>
+          </div>
+          <!-- Top triangular flap -->
+          <div class="envelope-flap"></div>
+        </div>
+
+        <!-- Gold Wax Seal Monogram -->
+        <button id="open-envelope-btn" class="wax-seal" aria-label="Tap to open wedding invitation">
+          <span class="font-serif text-maroonDeep font-bold text-lg tracking-wider select-none">
+            K&amp;A
+          </span>
+        </button>
+      </div>
+
+      <p class="mt-8 text-goldLight text-sm font-cormorant italic text-lg tracking-wide animate-pulse">
+        Tap the wax seal to open
+      </p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       FIXED TOP BAR: Music Toggle & Bilingual Switch (EN / தமிழ்)
+       ========================================================= -->
+  <header class="fixed top-0 left-0 right-0 z-40 px-4 py-3 flex items-center justify-between pointer-events-none">
+    <!-- Subtle Audio Toggle -->
+    <button
+      id="music-toggle-btn"
+      class="pointer-events-auto flex items-center gap-2 bg-ivory/90 backdrop-blur-md border border-gold/50 rounded-full px-3 py-1.5 shadow-sm text-maroon hover:bg-ivoryDark transition"
+      aria-label="Toggle background music"
+      title="Toggle soft chime music"
+    >
+      <span id="music-icon" class="w-4 h-4 flex items-center justify-center">
+        <!-- Muted icon by default -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+          <line x1="23" y1="9" x2="17" y2="15"/>
+          <line x1="17" y1="9" x2="23" y2="15"/>
+        </svg>
+      </span>
+      <span id="music-label" class="text-[11px] font-semibold tracking-wider uppercase">Music Off</span>
+    </button>
+
+    <!-- Bilingual Toggle: English / தமிழ் -->
+    <div class="pointer-events-auto bg-ivory/90 backdrop-blur-md border border-gold/50 rounded-full p-1 shadow-sm flex items-center">
+      <button
+        id="lang-en-btn"
+        class="px-3 py-1 rounded-full text-xs font-semibold transition bg-maroon text-ivory shadow-sm"
+      >
+        EN
+      </button>
+      <button
+        id="lang-ta-btn"
+        class="px-3 py-1 rounded-full text-xs font-semibold transition text-maroon hover:bg-ivoryDark font-tamil"
+      >
+        தமிழ்
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN INVITATION CONTENT
+       ========================================================= -->
+  <main class="relative z-10 max-w-md mx-auto px-4 pt-20 pb-20 space-y-10">
+
+    <!-- 2. HERO SECTION -->
+    <section class="fade-in-up visible text-center pt-2">
+      <!-- Subtle top ornament -->
+      <div class="flex items-center justify-center gap-3 mb-3">
+        <span class="h-[1px] w-10 bg-gradient-to-r from-transparent to-gold"></span>
+        <span class="text-gold text-sm">✦</span>
+        <span class="h-[1px] w-10 bg-gradient-to-l from-transparent to-gold"></span>
+      </div>
+
+      <p data-i18n="blessing" class="text-xs uppercase tracking-[0.22em] text-goldDark font-semibold mb-2">
+        With the blessings of our families
+      </p>
+
+      <h1 class="my-2 flex flex-col items-center justify-center text-maroon">
+        <span data-i18n="groomName" class="font-script text-[2.6rem] sm:text-5xl leading-[1.15] whitespace-nowrap">
+          Karthick Raja G S
+        </span>
+        <span class="font-serif text-gold text-2xl sm:text-3xl leading-none my-1">&amp;</span>
+        <span data-i18n="brideName" class="font-script text-[2.6rem] sm:text-5xl leading-[1.15] whitespace-nowrap">
+          Arthi S
+        </span>
+      </h1>
+
+      <p data-i18n="inviteLine" class="font-cormorant text-lg italic text-maroon/80 max-w-xs mx-auto mt-2">
+        Request the honour of your gracious presence at the celebration of their wedding.
+      </p>
+
+      <!-- Framed Couple Caricature / Illustration Card -->
+      <div class="mt-6 mx-auto max-w-[290px] bg-white rounded-2xl p-2.5 gold-border-card relative">
+        <!-- Corner accents -->
+        <div class="absolute top-1.5 left-1.5 w-4 h-4 border-t-2 border-l-2 border-gold rounded-tl-md"></div>
+        <div class="absolute top-1.5 right-1.5 w-4 h-4 border-t-2 border-r-2 border-gold rounded-tr-md"></div>
+        <div class="absolute bottom-1.5 left-1.5 w-4 h-4 border-b-2 border-l-2 border-gold rounded-bl-md"></div>
+        <div class="absolute bottom-1.5 right-1.5 w-4 h-4 border-b-2 border-r-2 border-gold rounded-br-md"></div>
+
+        <!-- Replace the SVG inside this container with <img src="your-caricature.webp" class="w-full h-full object-cover rounded-xl" /> -->
+        <div class="rounded-xl overflow-hidden bg-gradient-to-b from-[#FAF3E3] to-[#F3E6CA] aspect-[4/4.2] flex flex-col items-center justify-center relative p-4">
+          <!-- Charming Illustrated Couple SVG Placeholder -->
+          <svg viewBox="0 0 260 250" class="w-full h-full drop-shadow-sm" xmlns="http://www.w3.org/2000/svg">
+            <!-- Floral Arch Background -->
+            <path d="M40 235 V115 C40 60 80 25 130 25 C180 25 220 60 220 115 V235" fill="none" stroke="#C5A059" stroke-width="2" stroke-dasharray="4 4"/>
+            <circle cx="130" cy="25" r="7" fill="#5B1622"/>
+            <circle cx="116" cy="28" r="5" fill="#C5A059"/>
+            <circle cx="144" cy="28" r="5" fill="#C5A059"/>
+            <circle cx="52" cy="82" r="5" fill="#E5CA8E"/>
+            <circle cx="208" cy="82" r="5" fill="#E5CA8E"/>
+
+            <!-- Soft Halo -->
+            <circle cx="130" cy="128" r="68" fill="#FDFBF7" opacity="0.7"/>
+
+            <!-- Groom (Left) -->
+            <g transform="translate(88, 95)">
+              <!-- Veshti/Sherwani Body -->
+              <path d="M-24 135 L-20 55 C-18 42 -6 38 6 38 C18 38 28 44 30 55 L34 135 Z" fill="#FDFBF7" stroke="#C5A059" stroke-width="1.5"/>
+              <!-- Angavastram (Golden Stole) -->
+              <path d="M-16 48 Q5 75 26 52 L28 115 Q12 95 -18 115 Z" fill="#C5A059" opacity="0.28"/>
+              <path d="M-18 48 L22 108" stroke="#5B1622" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+              <!-- Head -->
+              <circle cx="5" cy="18" r="20" fill="#E8B892"/>
+              <!-- Hair -->
+              <path d="M-15 15 C-15 -6 25 -8 25 15 C20 4 -10 2 -15 15 Z" fill="#2A1718"/>
+              <!-- Smile & Eyes -->
+              <circle cx="-2" cy="17" r="2" fill="#2A1718"/>
+              <circle cx="12" cy="17" r="2" fill="#2A1718"/>
+              <path d="M-1 26 Q5 31 11 26" fill="none" stroke="#5B1622" stroke-width="1.8" stroke-linecap="round"/>
+              <!-- Garland -->
+              <path d="M-14 40 Q5 72 24 40" fill="none" stroke="#5B1622" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 7"/>
+              <path d="M-14 40 Q5 72 24 40" fill="none" stroke="#E5CA8E" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 7" stroke-dashoffset="3"/>
+            </g>
+
+            <!-- Bride (Right) -->
+            <g transform="translate(168, 102)">
+              <!-- Kanjeevaram Saree Body -->
+              <path d="M-24 128 L-18 52 C-16 38 -6 34 4 34 C14 34 26 38 28 52 L34 128 Z" fill="#5B1622"/>
+              <!-- Gold Zari Border -->
+              <path d="M-22 118 L32 118 L34 128 L-24 128 Z" fill="#C5A059"/>
+              <path d="M-16 48 Q4 76 24 52" fill="none" stroke="#E5CA8E" stroke-width="2.5"/>
+              <!-- Hair Bun & Jasmine (Malli Poo) -->
+              <circle cx="18" cy="16" r="10" fill="#2A1718"/>
+              <path d="M12 6 Q24 12 20 26" fill="none" stroke="#FDFBF7" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 4"/>
+              <!-- Head -->
+              <circle cx="4" cy="16" r="19" fill="#EDBE98"/>
+              <!-- Hair -->
+              <path d="M-15 12 C-14 -7 23 -6 23 12 C16 2 -8 2 -15 12 Z" fill="#2A1718"/>
+              <!-- Bindi & Nethi Chutti -->
+              <circle cx="4" cy="11" r="1.8" fill="#5B1622"/>
+              <circle cx="4" cy="2" r="2.2" fill="#E5CA8E"/>
+              <!-- Eyes & Smile -->
+              <circle cx="-3" cy="16" r="1.9" fill="#2A1718"/>
+              <circle cx="11" cy="16" r="1.9" fill="#2A1718"/>
+              <path d="M-1 24 Q4 29 9 24" fill="none" stroke="#5B1622" stroke-width="1.6" stroke-linecap="round"/>
+              <!-- Garland -->
+              <path d="M-12 36 Q4 66 20 36" fill="none" stroke="#FDFBF7" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 7"/>
+              <path d="M-12 36 Q4 66 20 36" fill="none" stroke="#C5A059" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 7" stroke-dashoffset="3"/>
+            </g>
+
+            <!-- Little Heart between them -->
+            <path d="M130 92 C130 88 124 85 124 90 C124 94 130 97 130 97 C130 97 136 94 136 90 C136 85 130 88 130 92 Z" fill="#5B1622" opacity="0.85"/>
+          </svg>
+        </div>
+
+        <p data-i18n="photoHint" class="text-[10px] uppercase tracking-[0.2em] text-goldDark/80 mt-2 font-medium">
+          A lifetime of love begins
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. SCRATCH-TO-REVEAL WEDDING DATE -->
+    <section class="fade-in-up text-center">
+      <div class="bg-white rounded-2xl p-5 gold-border-card">
+        <span class="text-xs uppercase tracking-[0.24em] text-goldDark font-semibold" data-i18n="scratchEyebrow">
+          Scratch To Reveal
+        </span>
+        <h2 class="font-serif text-2xl text-maroon font-semibold mt-1" data-i18n="scratchTitle">
+          Our Wedding Date
+        </h2>
+        <p class="text-xs text-maroon/65 mt-1 mb-4" data-i18n="scratchSub">
+          Swipe across the gold foil below to uncover the auspicious date
+        </p>
+
+        <!-- Scratch Container -->
+        <div class="relative mx-auto w-full max-w-[300px] h-[112px] rounded-xl overflow-hidden border-2 border-gold shadow-inner bg-gradient-to-br from-maroon to-maroonDeep select-none">
+          <!-- Hidden Date Underneath -->
+          <div class="absolute inset-0 flex flex-col items-center justify-center text-ivory p-3">
+            <span class="text-[10px] uppercase tracking-[0.2em] text-goldLight font-medium" data-i18n="scratchReceptionLine">
+              Reception: Thu, 11 Feb 2027
+            </span>
+            <p class="font-serif text-xl sm:text-2xl font-bold tracking-wide text-goldLight mt-1" data-i18n="weddingDate">
+              Fri, 12 February 2027
+            </p>
+            <span class="text-[11px] text-ivory/85 mt-0.5" data-i18n="muhurthamShort">
+              Muhurtham: 6:00 AM – 7:30 AM
+            </span>
+          </div>
+
+          <!-- Gold Foil Canvas Overlay -->
+          <canvas id="scratch-canvas" class="absolute inset-0 w-full h-full z-10"></canvas>
+        </div>
+
+        <!-- Reveal Fallback / Reset Button -->
+        <div class="mt-3 flex items-center justify-center gap-3">
+          <button
+            id="reveal-fallback-btn"
+            class="text-xs font-semibold text-maroon underline decoration-gold underline-offset-4 hover:text-maroonLight transition"
+            data-i18n="tapToReveal"
+          >
+            Tap to reveal date
+          </button>
+          <span id="scratched-badge" class="hidden text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full" data-i18n="revealedBadge">
+            Revealed! ✨
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LIVE COUNTDOWN TIMER -->
+    <section class="fade-in-up text-center">
+      <p class="text-xs uppercase tracking-[0.25em] text-goldDark font-semibold mb-3" data-i18n="countdownTitle">
+        Counting Down To The Big Day
+      </p>
+
+      <div class="grid grid-cols-4 gap-2.5" id="countdown-grid">
+        <div class="bg-white rounded-xl py-3 px-1 gold-border-card">
+          <div id="cd-days" class="font-serif text-2xl sm:text-3xl font-bold text-maroon leading-none">00</div>
+          <div class="text-[10px] uppercase tracking-wider text-goldDark mt-1.5 font-semibold" data-i18n="days">Days</div>
+        </div>
+        <div class="bg-white rounded-xl py-3 px-1 gold-border-card">
+          <div id="cd-hours" class="font-serif text-2xl sm:text-3xl font-bold text-maroon leading-none">00</div>
+          <div class="text-[10px] uppercase tracking-wider text-goldDark mt-1.5 font-semibold" data-i18n="hours">Hours</div>
+        </div>
+        <div class="bg-white rounded-xl py-3 px-1 gold-border-card">
+          <div id="cd-mins" class="font-serif text-2xl sm:text-3xl font-bold text-maroon leading-none">00</div>
+          <div class="text-[10px] uppercase tracking-wider text-goldDark mt-1.5 font-semibold" data-i18n="mins">Mins</div>
+        </div>
+        <div class="bg-white rounded-xl py-3 px-1 gold-border-card">
+          <div id="cd-secs" class="font-serif text-2xl sm:text-3xl font-bold text-maroon leading-none">00</div>
+          <div class="text-[10px] uppercase tracking-wider text-goldDark mt-1.5 font-semibold" data-i18n="secs">Secs</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. EVENT CARDS (Reception & Muhurtham) -->
+    <section class="fade-in-up space-y-4">
+      <div class="text-center">
+        <span class="text-xs uppercase tracking-[0.24em] text-goldDark font-semibold" data-i18n="eventsEyebrow">
+          Wedding Itinerary
+        </span>
+        <h2 class="font-serif text-3xl text-maroon font-semibold mt-0.5" data-i18n="eventsTitle">
+          Join Our Celebrations
+        </h2>
+      </div>
+
+      <!-- Card 1: Reception -->
+      <article class="bg-white rounded-2xl p-5 gold-border-card relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-maroon via-gold to-maroon"></div>
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="inline-block text-[10px] font-bold uppercase tracking-widest bg-maroon/10 text-maroon px-2.5 py-0.5 rounded-full" data-i18n="receptionTag">
+              Evening
+            </span>
+            <h3 class="font-serif text-2xl text-maroon font-semibold mt-2" data-i18n="receptionTitle">
+              Wedding Reception
+            </h3>
+          </div>
+          <div class="w-10 h-10 rounded-full bg-ivoryDark border border-gold/40 flex items-center justify-center text-maroon">
+            <!-- Sparkles / Lamp Icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-5 h-5">
+              <path d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8-4.9-3.6h6.1z"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="mt-4 space-y-2 text-sm text-maroon/85">
+          <div class="flex items-center gap-2.5">
+            <span class="text-goldDark">📅</span>
+            <span data-i18n="receptionDate">Thursday, 11 February 2027</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <span class="text-goldDark">🕖</span>
+            <span data-i18n="receptionTime">6:30 PM onwards</span>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <span class="text-goldDark">📍</span>
+            <span data-i18n="venueDetails">Lakshmi Mahal A/c, Chennai, Tamil Nadu</span>
+          </div>
+        </div>
+
+        <div class="mt-5 grid grid-cols-2 gap-2.5">
+          <a
+            href="https://maps.app.goo.gl/y3ExKvKisws79hNdA"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-center gap-1.5 bg-maroon text-ivory text-xs font-semibold py-2.5 px-3 rounded-xl hover:bg-maroonLight transition shadow-sm"
+          >
+            <span>🗺️</span>
+            <span data-i18n="getDirections">Get Directions</span>
+          </a>
+          <button
+            onclick="downloadICS('reception')"
+            class="flex items-center justify-center gap-1.5 bg-ivoryDark text-maroon border border-gold/60 text-xs font-semibold py-2.5 px-3 rounded-xl hover:bg-gold/15 transition"
+          >
+            <span>➕</span>
+            <span data-i18n="addCalendar">Add to Calendar</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Card 2: Muhurtham -->
+      <article class="bg-white rounded-2xl p-5 gold-border-card relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-gold via-maroon to-gold"></div>
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="inline-block text-[10px] font-bold uppercase tracking-widest bg-gold/20 text-maroon px-2.5 py-0.5 rounded-full" data-i18n="muhurthamTag">
+              Auspicious Morning
+            </span>
+            <h3 class="font-serif text-2xl text-maroon font-semibold mt-2" data-i18n="muhurthamTitle">
+              Muhurtham
+            </h3>
+          </div>
+          <div class="w-10 h-10 rounded-full bg-ivoryDark border border-gold/40 flex items-center justify-center text-maroon">
+            <!-- Heart Ring Icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-5 h-5">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="mt-4 space-y-2 text-sm text-maroon/85">
+          <div class="flex items-center gap-2.5">
+            <span class="text-goldDark">📅</span>
+            <span data-i18n="muhurthamDate">Friday, 12 February 2027</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <span class="text-goldDark">🕘</span>
+            <span data-i18n="muhurthamTime">6:00 AM – 7:30 AM (Followed by Feast)</span>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <span class="text-goldDark">📍</span>
+            <span data-i18n="venueDetails">Lakshmi Mahal A/c, Chennai, Tamil Nadu</span>
+          </div>
+        </div>
+
+        <div class="mt-5 grid grid-cols-2 gap-2.5">
+          <a
+            href="https://maps.app.goo.gl/y3ExKvKisws79hNdA"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-center gap-1.5 bg-maroon text-ivory text-xs font-semibold py-2.5 px-3 rounded-xl hover:bg-maroonLight transition shadow-sm"
+          >
+            <span>🗺️</span>
+            <span data-i18n="getDirections">Get Directions</span>
+          </a>
+          <button
+            onclick="downloadICS('muhurtham')"
+            class="flex items-center justify-center gap-1.5 bg-ivoryDark text-maroon border border-gold/60 text-xs font-semibold py-2.5 px-3 rounded-xl hover:bg-gold/15 transition"
+          >
+            <span>➕</span>
+            <span data-i18n="addCalendar">Add to Calendar</span>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- 6. PRIVATE BLESSING NOTES FORM (Hidden from Public Page) -->
+    <section class="fade-in-up bg-white rounded-2xl p-5 gold-border-card">
+      <div class="text-center mb-4">
+        <span class="text-xs uppercase tracking-[0.22em] text-goldDark font-semibold" data-i18n="wishesEyebrow">
+          Private Note
+        </span>
+        <h2 class="font-serif text-2xl text-maroon font-semibold mt-0.5" data-i18n="wishesTitle">
+          Send Your Blessings
+        </h2>
+        <p class="text-xs text-maroon/65 mt-1" data-i18n="wishesSub">
+          Your note will be shared privately with the couple and their family.
+        </p>
+      </div>
+
+      <form id="wishes-form" class="space-y-3">
+        <input
+          id="wish-name"
+          type="text"
+          required
+          placeholder="Your Name"
+          data-i18n-placeholder="namePlaceholder"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-gold/40 text-sm text-maroon focus:outline-none focus:border-maroon"
+        />
+        <textarea
+          id="wish-message"
+          rows="3"
+          required
+          placeholder="Write a warm blessing or note for the couple..."
+          data-i18n-placeholder="messagePlaceholder"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-gold/40 text-sm text-maroon focus:outline-none focus:border-maroon resize-none"
+        ></textarea>
+        <button
+          id="wish-submit-btn"
+          type="submit"
+          class="w-full bg-maroon text-ivory font-semibold text-sm py-2.5 rounded-xl hover:bg-maroonLight transition shadow-sm"
+          data-i18n="postWishBtn"
+        >
+          Send Blessing ✨
+        </button>
+      </form>
+
+      <!-- Private Confirmation Message (shown after submit) -->
+      <div
+        id="wish-confirmation"
+        class="hidden mt-4 rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-center text-xs sm:text-sm text-emerald-800 font-medium"
+        data-i18n="wishSuccess"
+      >
+        Thank you! Your blessing has been received privately. We truly appreciate your love and warm wishes. ✨
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="text-center pt-4 pb-6 text-maroon/70">
+      <div class="flex items-center justify-center gap-3 mb-2">
+        <span class="h-[1px] w-8 bg-gold/60"></span>
+        <span class="font-script text-3xl text-maroon">K &amp; A</span>
+        <span class="h-[1px] w-8 bg-gold/60"></span>
+      </div>
+      <p class="text-xs" data-i18n="footerNote">
+        We eagerly await your presence to bless the couple.
+      </p>
+      <button
+        id="share-invite-btn"
+        type="button"
+        class="mt-4 inline-flex items-center gap-1.5 bg-ivoryDark border border-gold/60 text-maroon text-xs font-semibold px-4 py-2 rounded-full hover:bg-gold/15 transition"
+      >
+        <span>🔗</span>
+        <span data-i18n="shareBtn">Share Invite Link</span>
+      </button>
+    </footer>
+
+  </main>
+
+  <script>
+    /* =========================================================
+       1. BILINGUAL DICTIONARY (English / Tamil)
+       ========================================================= */
+    const translations = {
+      en: {
+        blessing: "With the blessings of our families",
+        groomName: "Karthick Raja G S",
+        brideName: "Arthi S",
+        inviteLine: "Request the honour of your gracious presence at the celebration of their wedding.",
+        photoHint: "A lifetime of love begins",
+        scratchEyebrow: "Scratch To Reveal",
+        scratchTitle: "Our Wedding Date",
+        scratchSub: "Swipe across the gold foil below to uncover the auspicious dates",
+        scratchReceptionLine: "Reception: Thu, 11 Feb 2027",
+        weddingDate: "Fri, 12 February 2027",
+        muhurthamShort: "Muhurtham: 6:00 AM – 7:30 AM",
+        tapToReveal: "Tap to reveal date",
+        revealedBadge: "Revealed! ✨",
+        countdownTitle: "Counting Down To The Big Day",
+        days: "Days",
+        hours: "Hours",
+        mins: "Mins",
+        secs: "Secs",
+        eventsEyebrow: "Wedding Itinerary",
+        eventsTitle: "Join Our Celebrations",
+        receptionTag: "Evening",
+        receptionTitle: "Wedding Reception",
+        receptionDate: "Thursday, 11 February 2027",
+        receptionTime: "6:30 PM onwards",
+        muhurthamTag: "Auspicious Morning",
+        muhurthamTitle: "Marriage (Muhurtham)",
+        muhurthamDate: "Friday, 12 February 2027",
+        muhurthamTime: "6:00 AM – 7:30 AM (Followed by Feast)",
+        venueDetails: "Lakshmi Mahal A/c, Chennai, Tamil Nadu",
+        getDirections: "Get Directions",
+        addCalendar: "Add to Calendar",
+        wishesEyebrow: "Private Note",
+        wishesTitle: "Send Your Blessings",
+        wishesSub: "Your note will be shared privately with the couple and their family.",
+        namePlaceholder: "Your Name",
+        messagePlaceholder: "Write a warm blessing or note for the couple...",
+        postWishBtn: "Send Blessing ✨",
+        wishSuccess: "Thank you! Your blessing has been received privately. We truly appreciate your love and warm wishes. ✨",
+        footerNote: "We eagerly await your presence to bless the couple.",
+        shareBtn: "Share Invite Link",
+      },
+      ta: {
+        blessing: "பெற்றோர் மற்றும் பெரியோர் ஆசியுடன்",
+        groomName: "கார்த்திக் ராஜா ஜி எஸ்",
+        brideName: "ஆர்த்தி எஸ்",
+        inviteLine: "எங்கள் இல்லத் திருமண விழாவிற்கு வருகை தந்து மணமக்களை வாழ்த்த அன்புடன் அழைக்கிறோம்.",
+        photoHint: "இனிய இல்லறப் பயணம் ஆரம்பம்",
+        scratchEyebrow: "தேதியை அறிய",
+        scratchTitle: "திருமண நன்னாள்",
+        scratchSub: "தங்க நிற உறையை விரலால் தேய்த்துத் திருமணத் தேதிகளை அறியுங்கள்",
+        scratchReceptionLine: "வரவேற்பு: வியாழன், 11 பிப்ரவரி 2027",
+        weddingDate: "வெள்ளி, 12 பிப்ரவரி 2027",
+        muhurthamShort: "முகூர்த்தம்: காலை 6:00 – 7:30 மணி",
+        tapToReveal: "தேதியைக் காண இங்கே தட்டவும்",
+        revealedBadge: "தெரிந்துவிட்டது! ✨",
+        countdownTitle: "இனிய நன்னாளை எதிர்நோக்கி...",
+        days: "நாட்கள்",
+        hours: "மணி",
+        mins: "நிமிடம்",
+        secs: "விநாடி",
+        eventsEyebrow: "நிகழ்ச்சி நிரல்",
+        eventsTitle: "திருமண விழா நிகழ்வுகள்",
+        receptionTag: "மாலை",
+        receptionTitle: "வரவேற்பு விழா",
+        receptionDate: "வியாழக்கிழமை, 11 பிப்ரவரி 2027",
+        receptionTime: "மாலை 6:30 மணி முதல்",
+        muhurthamTag: "சுப முகூர்த்தம்",
+        muhurthamTitle: "திருமணம் / முகூர்த்தம்",
+        muhurthamDate: "வெள்ளிக்கிழமை, 12 பிப்ரவரி 2027",
+        muhurthamTime: "காலை 6:00 – 7:30 மணி (பின்னர் விருந்து)",
+        venueDetails: "லட்சுமி மஹால் A/c, சென்னை, தமிழ்நாடு",
+        getDirections: "வழி காட்டு",
+        addCalendar: "நாள்காட்டியில் சேர்",
+        wishesEyebrow: "தனிப்பட்ட வாழ்த்து",
+        wishesTitle: "உங்கள் வாழ்த்துக்களை அனுப்பவும்",
+        wishesSub: "உங்கள் வாழ்த்துச் செய்தி மணமக்கள் மற்றும் குடும்பத்தினருக்கு மட்டுமே தனிப்பட்ட முறையில் செல்லும்.",
+        namePlaceholder: "உங்கள் பெயர்",
+        messagePlaceholder: "மணமக்களுக்கான உங்கள் வாழ்த்து...",
+        postWishBtn: "வாழ்த்து அனுப்பு ✨",
+        wishSuccess: "நன்றி! உங்கள் வாழ்த்து தனிப்பட்ட முறையில் பெறப்பட்டது. தங்கள் அன்பிற்கு மிக்க நன்றி. ✨",
+        footerNote: "தங்கள் வருகையை ஆவலுடன் எதிர்நோக்குகிறோம்.",
+        shareBtn: "அழைப்பிதழ் இணைப்பைப் பகிர்",
+      }
+    };
+
+    let currentLang = "en";
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      const dict = translations[lang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (dict[key]) el.placeholder = dict[key];
+      });
+
+      const enBtn = document.getElementById("lang-en-btn");
+      const taBtn = document.getElementById("lang-ta-btn");
+      if (lang === "en") {
+        enBtn.className = "px-3 py-1 rounded-full text-xs font-semibold transition bg-maroon text-ivory shadow-sm";
+        taBtn.className = "px-3 py-1 rounded-full text-xs font-semibold transition text-maroon hover:bg-ivoryDark font-tamil";
+      } else {
+        taBtn.className = "px-3 py-1 rounded-full text-xs font-semibold transition bg-maroon text-ivory shadow-sm font-tamil";
+        enBtn.className = "px-3 py-1 rounded-full text-xs font-semibold transition text-maroon hover:bg-ivoryDark";
+      }
+
+      // Adjust font class for clean Tamil stacked name rendering on mobile
+      const groomEl = document.querySelector('[data-i18n="groomName"]');
+      const brideEl = document.querySelector('[data-i18n="brideName"]');
+      if (groomEl && brideEl) {
+        if (lang === "ta") {
+          groomEl.className = "font-tamil font-bold text-2xl sm:text-3xl leading-snug whitespace-nowrap";
+          brideEl.className = "font-tamil font-bold text-2xl sm:text-3xl leading-snug whitespace-nowrap";
+        } else {
+          groomEl.className = "font-script text-[2.6rem] sm:text-5xl leading-[1.15] whitespace-nowrap";
+          brideEl.className = "font-script text-[2.6rem] sm:text-5xl leading-[1.15] whitespace-nowrap";
+        }
+      }
+    }
+
+    document.getElementById("lang-en-btn").addEventListener("click", () => setLanguage("en"));
+    document.getElementById("lang-ta-btn").addEventListener("click", () => setLanguage("ta"));
+
+    /* =========================================================
+       3. SOFT AMBIENT AUDIO (Tone.js)
+       ========================================================= */
+    let isMusicPlaying = false;
+    let ambientLoop = null;
+    let synth = null;
+
+    async function toggleMusic() {
+      const label = document.getElementById("music-label");
+      const icon = document.getElementById("music-icon");
+
+      if (!isMusicPlaying) {
+        try {
+          await Tone.start();
+          if (!synth) {
+            const reverb = new Tone.Reverb({ decay: 4, wet: 0.65 }).toDestination();
+            synth = new Tone.PolySynth(Tone.Synth, {
+              oscillator: { type: "sine" },
+              envelope: { attack: 1.2, decay: 0.5, sustain: 0.4, release: 2.5 },
+              volume: -20,
+            }).connect(reverb);
+
+            // Gentle, auspicious pentatonic notes (Kalyani / Mohanam feel)
+            const notes = ["C4", "D4", "E4", "G4", "A4", "C5", "G4", "E4"];
+            let idx = 0;
+            ambientLoop = new Tone.Loop((time) => {
+              synth.triggerAttackRelease(notes[idx % notes.length], "2n", time);
+              idx++;
+            }, "2.4s");
+          }
+          Tone.Transport.start();
+          ambientLoop.start(0);
+          isMusicPlaying = true;
+          label.textContent = "Music On";
+          icon.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
+        } catch (err) {
+          console.warn("Audio could not start:", err);
+        }
+      } else {
+        Tone.Transport.stop();
+        if (ambientLoop) ambientLoop.stop();
+        isMusicPlaying = false;
+        label.textContent = "Music Off";
+        icon.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`;
+      }
+    }
+
+    document.getElementById("music-toggle-btn").addEventListener("click", toggleMusic);
+
+    /* =========================================================
+       4. ENVELOPE OPENING SEQUENCE
+       ========================================================= */
+    const openBtn = document.getElementById("open-envelope-btn");
+    const envelopeWrapper = document.getElementById("envelope-wrapper");
+    const envelopeOverlay = document.getElementById("envelope-overlay");
+
+    openBtn.addEventListener("click", () => {
+      envelopeWrapper.classList.add("open");
+      // Gently fade out overlay after flap opens and card peeks
+      setTimeout(() => {
+        envelopeOverlay.classList.add("opened");
+        // Initialize scratch canvas size cleanly once visible
+        initScratchCard();
+        observeSections();
+      }, 950);
+    });
+
+    /* =========================================================
+       5. INTERACTIVE "SCRATCH-TO-REVEAL" DATE + CONFETTI
+       ========================================================= */
+    let scratchRevealed = false;
+
+    function initScratchCard() {
+      const canvas = document.getElementById("scratch-canvas");
+      const ctx = canvas.getContext("2d");
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+
+      // Paint Antique Gold foil gradient
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, "#A9843D");
+      grad.addColorStop(0.3, "#E5CA8E");
+      grad.addColorStop(0.55, "#C5A059");
+      grad.addColorStop(0.8, "#E8D09B");
+      grad.addColorStop(1, "#9A7835");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Subtle shimmer lines
+      ctx.strokeStyle = "rgba(255,255,255,0.28)";
+      ctx.lineWidth = 2;
+      for (let i = -canvas.height; i < canvas.width; i += 22) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i + canvas.height, canvas.height);
+        ctx.stroke();
+      }
+
+      // Scratch prompt text
+      ctx.fillStyle = "#4A121C";
+      ctx.font = "600 13px 'Plus Jakarta Sans', sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✨ SCRATCH HERE ✨", canvas.width / 2, canvas.height / 2);
+
+      let isDrawing = false;
+
+      function getPos(e) {
+        const bounds = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: clientX - bounds.left,
+          y: clientY - bounds.top,
+        };
+      }
+
+      function scratch(e) {
+        if (!isDrawing || scratchRevealed) return;
+        e.preventDefault();
+        const pos = getPos(e);
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 24, 0, Math.PI * 2);
+        ctx.fill();
+        checkScratchPercent();
+      }
+
+      function checkScratchPercent() {
+        if (scratchRevealed) return;
+        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        let transparentPixels = 0;
+        const total = imageData.length / 4;
+        for (let i = 3; i < imageData.length; i += 4) {
+          if (imageData[i] < 128) transparentPixels++;
+        }
+        if (transparentPixels / total > 0.45) {
+          revealDateCompletely();
+        }
+      }
+
+      canvas.onmousedown = () => { isDrawing = true; };
+      canvas.onmouseup = () => { isDrawing = false; };
+      canvas.onmouseleave = () => { isDrawing = false; };
+      canvas.onmousemove = scratch;
+
+      canvas.ontouchstart = (e) => { isDrawing = true; scratch(e); };
+      canvas.ontouchend = () => { isDrawing = false; };
+      canvas.ontouchmove = scratch;
+    }
+
+    function revealDateCompletely() {
+      if (scratchRevealed) return;
+      scratchRevealed = true;
+      const canvas = document.getElementById("scratch-canvas");
+      canvas.style.opacity = "0";
+      setTimeout(() => { canvas.style.display = "none"; }, 600);
+      document.getElementById("reveal-fallback-btn").classList.add("hidden");
+      document.getElementById("scratched-badge").classList.remove("hidden");
+      launchConfetti();
+    }
+
+    document.getElementById("reveal-fallback-btn").addEventListener("click", revealDateCompletely);
+
+    /* Gold Confetti Burst */
+    function launchConfetti() {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ["#C5A059", "#E5CA8E", "#5B1622", "#F4EFE4", "#D4AF37"];
+      const particles = Array.from({ length: 85 }, () => ({
+        x: canvas.width / 2,
+        y: canvas.height / 2 - 40,
+        vx: (Math.random() - 0.5) * 11,
+        vy: Math.random() * -10 - 3,
+        size: Math.random() * 6 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rotation: Math.random() * 360,
+        rotSpeed: (Math.random() - 0.5) * 10,
+        opacity: 1,
+      }));
+
+      let frame = 0;
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let active = false;
+        particles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.25; // gravity
+          p.rotation += p.rotSpeed;
+          if (frame > 50) p.opacity -= 0.02;
+          if (p.opacity > 0) {
+            active = true;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rotation * Math.PI) / 180);
+            ctx.globalAlpha = Math.max(0, p.opacity);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+            ctx.restore();
+          }
+        });
+        frame++;
+        if (active) requestAnimationFrame(animate);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      animate();
+    }
+
+    /* =========================================================
+       6. LIVE COUNTDOWN TIMER (Target: Feb 12, 2027 06:00 AM IST)
+       ========================================================= */
+    const targetDate = new Date("2027-02-12T06:00:00+05:30").getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        document.getElementById("cd-days").textContent = "00";
+        document.getElementById("cd-hours").textContent = "00";
+        document.getElementById("cd-mins").textContent = "00";
+        document.getElementById("cd-secs").textContent = "00";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
+      document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
+      document.getElementById("cd-secs").textContent = String(secs).padStart(2, "0");
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    /* =========================================================
+       7. REAL .ICS CALENDAR FILE DOWNLOAD
+       ========================================================= */
+    function downloadICS(eventType) {
+      const isReception = eventType === "reception";
+      const summary = isReception
+        ? "Karthick Raja G S & Arthi S — Wedding Reception"
+        : "Karthick Raja G S & Arthi S — Marriage (Muhurtham)";
+      const start = isReception ? "20270211T183000" : "20270212T060000";
+      const end = isReception ? "20270211T213000" : "20270212T073000";
+      const location = "Lakshmi Mahal A/c, Chennai, Tamil Nadu";
+
+      const icsContent = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//KarthickArthiWedding//EN",
+        "BEGIN:VEVENT",
+        `SUMMARY:${summary}`,
+        `DTSTART;TZID=Asia/Kolkata:${start}`,
+        `DTEND;TZID=Asia/Kolkata:${end}`,
+        `LOCATION:${location}`,
+        "DESCRIPTION:We joyfully invite you to celebrate with us!",
+        "END:VEVENT",
+        "END:VCALENDAR",
+      ].join("\r\n");
+
+      const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = isReception ? "karthick-arthi-reception.ics" : "karthick-arthi-muhurtham.ics";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    /* =========================================================
+       8. INTERACTIVE POLL (Team Bride vs Team Groom)
+       ========================================================= */
+    let groomVotes = 52;
+    let brideVotes = 48;
+    let hasVoted = false;
+
+    function castVote(team) {
+      if (hasVoted) return;
+      hasVoted = true;
+      if (team === "groom") groomVotes += 3;
+      else brideVotes += 3;
+
+      const total = groomVotes + brideVotes;
+      const gPct = Math.round((groomVotes / total) * 100);
+      const bPct = 100 - gPct;
+
+      document.getElementById("groom-bar").style.width = `${gPct}%`;
+      document.getElementById("bride-bar").style.width = `${bPct}%`;
+      document.getElementById("groom-pct").textContent = `${gPct}%`;
+      document.getElementById("bride-pct").textContent = `${bPct}%`;
+      document.getElementById("poll-feedback").classList.remove("hidden");
+
+      const selectedBtn = document.getElementById(team === "groom" ? "vote-groom-btn" : "vote-bride-btn");
+      selectedBtn.classList.add("ring-2", "ring-gold", "bg-gold/10");
+    }
+
+    /* =========================================================
+       8. PRIVATE BLESSING NOTES FORM (Hidden from Page)
+       ========================================================= */
+    const BLESSING_FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbzy9l_WfozUU6dJJxYv4PATegAYnGW5zmTbxuUg6l58MZfnG2vhw1s1jkWNEUdRlAIT/exec";
+
+    document.getElementById("wishes-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById("wish-name");
+      const msgInput = document.getElementById("wish-message");
+      const confirmBox = document.getElementById("wish-confirmation");
+      const submitBtn = document.getElementById("wish-submit-btn");
+
+      const name = nameInput.value.trim();
+      const message = msgInput.value.trim();
+      if (!name || !message) return;
+
+      submitBtn.disabled = true;
+
+      if (BLESSING_FORM_ENDPOINT) {
+        try {
+          await fetch(BLESSING_FORM_ENDPOINT, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain" },
+            body: JSON.stringify({
+              name,
+              message,
+              submittedAt: new Date().toISOString(),
+            }),
+          });
+        } catch (err) {
+          console.warn("Could not send to remote endpoint:", err);
+        }
+      }
+
+      // Clear form and display private thank-you message
+      nameInput.value = "";
+      msgInput.value = "";
+      submitBtn.disabled = false;
+      confirmBox.classList.remove("hidden");
+    });
+
+    /* Scroll reveal observer */
+    function observeSections() {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      document.querySelectorAll(".fade-in-up").forEach((el) => observer.observe(el));
+    }
+
+    /* Initialize sparkles on load */
+    function initSparkles() {
+      const container = document.getElementById("sparkles-container");
+      if (!container) return;
+      container.innerHTML = "";
+      const count = 18;
+      for (let i = 0; i < count; i++) {
+        const s = document.createElement("div");
+        s.className = "sparkle";
+        const size = Math.random() * 8 + 4;
+        s.style.width = `${size}px`;
+        s.style.height = `${size}px`;
+        s.style.left = `${Math.random() * 100}vw`;
+        s.style.animationDuration = `${Math.random() * 10 + 10}s`;
+        s.style.animationDelay = `${Math.random() * 8}s`;
+        container.appendChild(s);
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initSparkles();
+      const shareBtn = document.getElementById("share-invite-btn");
+      if (shareBtn) {
+        shareBtn.addEventListener("click", async () => {
+          const shareData = {
+            title: "Karthick Raja G S & Arthi S — Wedding Invitation",
+            text: "You are cordially invited to the wedding of Karthick Raja G S & Arthi S!",
+            url: window.location.href,
+          };
+          if (navigator.share) {
+            try {
+              await navigator.share(shareData);
+              return;
+            } catch (err) {}
+          }
+          // Fallback copy to clipboard
+          const tempInput = document.createElement("input");
+          tempInput.value = window.location.href;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand("copy");
+          document.body.removeChild(tempInput);
+          const label = shareBtn.querySelector("[data-i18n='shareBtn']");
+          if (label) {
+            const orig = label.textContent;
+            label.textContent = currentLang === "ta" ? "இணைப்பு நகலெடுக்கப்பட்டது!" : "Link Copied!";
+            setTimeout(() => { label.textContent = orig; }, 2200);
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
